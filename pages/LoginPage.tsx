@@ -54,14 +54,21 @@ export function LoginPage() {
     e.preventDefault();
     const form = e.currentTarget;
     const emailValue = email.trim() || (form.querySelector('[name="email"]') as HTMLInputElement)?.value?.trim() || "";
-    const password = (form.querySelector('[name="password"]') as HTMLInputElement).value;
+    const password = ((form.querySelector('[name="password"]') as HTMLInputElement)?.value ?? "").trim();
 
     setError(null);
     setLoading(true);
     try {
       const { error: signInError } = await supabase.auth.signInWithPassword({ email: emailValue, password });
       if (signInError) {
-        setError(signInError.message);
+        const msg = signInError.message;
+        if (msg.toLowerCase().includes("invalid login") || msg.toLowerCase().includes("invalid credentials")) {
+          setError(
+            "Email or password not recognized. Check that this app is using the same Supabase project where your user was created, and that the password is correct. If using admin@test.com, see docs/ADMIN_LOGIN.md to create or reset the user."
+          );
+        } else {
+          setError(msg);
+        }
         return;
       }
       // One gate: go to "/" and let the app redirect to role-specific home (/admin, /ceo, /leader, /member, /hr)

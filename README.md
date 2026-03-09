@@ -33,6 +33,8 @@ Use **Root Directory** so the build sets the correct portal; the login page will
 | **offee.leader** | **`leader`** | Leader sign in only |
 | **offeemember** | **`member`** | Member sign in only |
 
+**For [offee.admin](https://github.com/HASHTECHVENTURES/offee.admin):** In Vercel → Project Settings → General, set **Root Directory** to **`admin`** and redeploy so the login shows only “Admin sign in”. Optionally set `VITE_APP_ROLE=admin`.
+
 **For [offeemember](https://github.com/HASHTECHVENTURES/offeemember):** In Vercel → Project Settings → General, set **Root Directory** to **`member`** and redeploy so the login shows only “Member sign in”. Optionally set env var `VITE_APP_ROLE=member` as a fallback.
 
 | Setting | Value |
