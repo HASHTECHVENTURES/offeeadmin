@@ -41,7 +41,7 @@ Use **Root Directory** so the build sets the correct portal; the login page will
 |--------|--------|
 | **Build Command** | `npm run build` |
 | **Output Directory** | `dist` |
-| **Environment variables** | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (optional: `VITE_APP_ROLE` = `member` for Member-only login) |
+| **Environment variables** | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. For **Add member** in Admin: also `SUPABASE_SERVICE_ROLE_KEY`. Optional: `VITE_APP_ROLE` for single-role login. |
 
 If the deployment URL contains the role (e.g. `offee-admin.vercel.app`, `offee-leader.vercel.app`, `offeemember.vercel.app`), that role’s login is also detected automatically.
 
