@@ -1,6 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/contexts/ProfileContext";
-import { getAppRolePortal, ROLE_LOGIN_PATHS } from "@/lib/role-utils";
+import { getAppRolePortal, getIsAppAdmin } from "@/lib/role-utils";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
@@ -15,10 +15,11 @@ const PORTAL_LABELS: Record<string, string> = {
 /**
  * When VITE_APP_ROLE is set (4-website mode), only that role can use this deployment.
  * Others see "Wrong portal" and can sign out.
+ * Admin portal: allow if role slug is admin OR user is app admin (can_access_admin_panel / profile.role).
  */
 export function PortalGuard({ children }: { children: React.ReactNode }) {
   const portal = getAppRolePortal();
-  const { role, loading } = useProfile();
+  const { profile, role, loading } = useProfile();
   const { signOut } = useAuth();
   const navigate = useNavigate();
 
@@ -27,7 +28,10 @@ export function PortalGuard({ children }: { children: React.ReactNode }) {
   }
 
   const userSlug = role?.slug ?? null;
-  if (userSlug === portal) {
+  const isAppAdmin = getIsAppAdmin(role, profile);
+  const allowed =
+    userSlug === portal || (portal === "admin" && isAppAdmin);
+  if (allowed) {
     return <>{children}</>;
   }
 
