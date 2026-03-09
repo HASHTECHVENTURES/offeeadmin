@@ -1,6 +1,7 @@
 {
   "name": "offee-admin",
   "private": true,
+  "type": "module",
   "scripts": {
     "install": "cd .. && npm install && cd admin && npm install",
     "build": "cd .. && VITE_APP_ROLE=admin npm run build && cp -r dist admin/dist"
