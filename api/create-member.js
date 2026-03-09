@@ -60,16 +60,13 @@ module.exports = async function handler(req, res) {
 
   let data = {};
   try {
-    if (req.body && typeof req.body === "object" && !Array.isArray(req.body)) {
-      data = req.body;
-    } else {
-      const raw = typeof req.body === "string" ? req.body : "";
-      data = raw ? JSON.parse(raw) : {};
-    }
+    if (req.body && typeof req.body === "object" && !Array.isArray(req.body)) data = req.body;
+    else if (typeof req.body === "string") data = req.body ? JSON.parse(req.body) : {};
   } catch (e) {
     return json(res, 400, { error: "Invalid JSON body" });
   }
 
+  try {
   const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
   const { email, full_name, designation, password, workspace_id, role_id, role_slug } = data;
   if (!email || typeof email !== "string" || !email.trim()) {
@@ -199,4 +196,8 @@ module.exports = async function handler(req, res) {
     return json(res, 500, { error: memberErr.message || "Failed to add member to workspace" });
   }
   return json(res, 200, { ok: true, user_id: uid, email: emailForProfile });
-}
+  } catch (err) {
+    console.error("create-member error:", err);
+    return json(res, 500, { error: err.message || "A server error has occurred" });
+  }
+};

@@ -41,6 +41,12 @@ function json(res, status, data) {
   res.status(status).end(JSON.stringify(data));
 }
 
+function readBodySync(req) {
+  if (req.body && typeof req.body === "object" && !Array.isArray(req.body)) return req.body;
+  if (typeof req.body === "string") return req.body ? JSON.parse(req.body) : {};
+  return {};
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -52,6 +58,7 @@ module.exports = async function handler(req, res) {
     return json(res, 405, { error: "Method not allowed" });
   }
 
+  try {
   const url = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
@@ -60,12 +67,7 @@ module.exports = async function handler(req, res) {
 
   let data = {};
   try {
-    if (req.body && typeof req.body === "object" && !Array.isArray(req.body)) {
-      data = req.body;
-    } else {
-      const raw = typeof req.body === "string" ? req.body : "";
-      data = raw ? JSON.parse(raw) : {};
-    }
+    data = readBodySync(req);
   } catch (e) {
     return json(res, 400, { error: "Invalid JSON body" });
   }
@@ -199,4 +201,8 @@ module.exports = async function handler(req, res) {
     return json(res, 500, { error: memberErr.message || "Failed to add member to workspace" });
   }
   return json(res, 200, { ok: true, user_id: uid, email: emailForProfile });
+  } catch (err) {
+    console.error("create-member error:", err);
+    return json(res, 500, { error: err.message || "A server error has occurred" });
+  }
 };

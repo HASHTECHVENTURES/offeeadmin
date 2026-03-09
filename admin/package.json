@@ -2,7 +2,10 @@
   "name": "offee-admin",
   "private": true,
   "scripts": {
-    "install": "cd .. && npm install",
+    "install": "cd .. && npm install && npm install",
     "build": "cd .. && VITE_APP_ROLE=admin npm run build && cp -r dist admin/dist"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.98.0"
   }
 }
