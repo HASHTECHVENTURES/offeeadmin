@@ -34,15 +34,21 @@ This guide walks you through setup, admin login, and managing team members. No h
 
 ## Step 2: Run the app
 
+**Option A – one command (frontend + Add member API)**  
+From the project root (requires `.env.local` with `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`):
+```bash
+npm install
+npm run dev:with-api
+```
+This starts both the Vite app and the create-member API. Open the URL shown (e.g. [http://localhost:3000](http://localhost:3000)).
+
+**Option B – two terminals**  
 **Terminal 1 – frontend**
 ```bash
 npm install
 npm run dev
 ```
-Open the URL shown (e.g. [http://localhost:3000](http://localhost:3000) or 3001).
-
-**Terminal 2 – create-member API (needed only for “Add member” in Admin panel)**  
-If you want to add new members from the Admin panel:
+**Terminal 2 – create-member API (needed for “Add member” in Admin panel)**
 ```bash
 node --env-file=.env.local server/create-member-server.mjs
 ```
